@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台北市運動場館地圖</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <!-- MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜尋場館名稱、地址或行政區..." autocomplete="off">
+                <button id="locate-me" title="定位我">📍</button>
+            </div>
+        </header>
+
+        <main>
+            <aside id="sidebar-left">
+                <section class="filter-group">
+                    <h3>場館分類</h3>
+                    <div id="category-filters">
+                        <label><input type="checkbox" value="健身房" checked> 健身房 🏋️</label>
+                        <label><input type="checkbox" value="瑜珈教室" checked> 瑜珈教室 🧘</label>
+                        <label><input type="checkbox" value="游泳池" checked> 游泳池 🏊</label>
+                        <label><input type="checkbox" value="其他" checked> 其他 🎱</label>
+                    </div>
+                </section>
+
+                <section class="filter-group">
+                    <h3>搜尋半徑 (km)</h3>
+                    <div class="radius-slider">
+                        <input type="range" id="radius-range" min="0.5" max="5" step="0.5" value="2">
+                        <span id="radius-value">2 km</span>
+                    </div>
+                    <label class="toggle-near">
+                        <input type="checkbox" id="toggle-near"> 只看附近場館
+                    </label>
+                    <label class="toggle-near">
+                        <input type="checkbox" id="toggle-bounds" checked> 僅顯示地圖範圍內
+                    </label>
+                </section>
+                
+                <div id="quick-links">
+                    <button id="reset-map">台北車站 (快速定位)</button>
+                    <button id="fix-map" style="margin-top: 10px;">地圖顯示異常？(點此修正)</button>
+                </div>
+            </aside>
+
+            <div id="map"></div>
+
+            <aside id="sidebar-right">
+                <div class="results-header">
+                    <h3>場館清單 (<span id="result-count">0</span>)</h3>
+                </div>
+                <div id="results-list">
+                    <!-- Results will be injected here -->
+                </div>
+            </aside>
+        </main>
+
+        <div id="detail-panel" class="hidden">
+            <button id="close-detail">×</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
